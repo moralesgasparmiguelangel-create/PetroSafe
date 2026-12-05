@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetroSafe-HSE | Proyecto Integrador PSOW - UV Poza Rica</title>
+  <style>
+    :root {
+      --bg-dark: #030711;
+      --panel-bg: rgba(7, 15, 29, 0.84);
+      --border-cyan: rgba(0, 212, 255, 0.28);
+      --border-amber: rgba(245, 158, 11, 0.35);
+      --cyan: #00d4ff;
+      --cyan-soft: #7ce8ff;
+      --amber: #f59e0b;
+      --amber-soft: #fbbf24;
+      --emerald: #10b981;
+      --danger: #ef4444;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: transparent;
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .bg-refinery {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: #030711;
+      background-image:
+        linear-gradient(180deg, rgba(3, 7, 17, 0.16) 0%, rgba(3, 7, 17, 0.34) 55%, rgba(3, 7, 17, 0.62) 100%),
+        url('fondo_PetroSafe.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(3, 7, 17, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-cyan);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand .petro { color: #ffffff; }
+    .brand .safe { color: var(--amber); }
+    .brand .hse { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 2rem 0 2.5rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--amber-soft);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid var(--border-amber);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      margin-bottom: 0.6rem;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero h1 span {
+      color: var(--cyan);
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-desc {
+      color: #cbd5e1;
+      max-width: 620px;
+      margin-bottom: 1.5rem;
+      background: rgba(3, 7, 17, 0.55);
+      padding: 0.9rem 1.1rem;
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.85rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #030711;
+      background: linear-gradient(90deg, var(--amber), var(--cyan));
+      box-shadow: 0 8px 24px rgba(0, 212, 255, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.85rem 1.3rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--cyan-soft);
+      background: rgba(7, 15, 29, 0.82);
+      border: 1px solid var(--border-cyan);
+    }
+
+    .telemetry-card {
+      background: rgba(7, 15, 29, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-amber);
+      border-radius: 18px;
+      padding: 1.4rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .telemetry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .telemetry-head .title { color: var(--cyan); }
+    .telemetry-head .loc { color: var(--amber-soft); }
+
+    .state-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .state-btn {
+      padding: 0.55rem 0.4rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .state-btn.active-ok {
+      border-color: var(--emerald);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .state-btn.active-warn {
+      border-color: var(--amber);
+      color: var(--amber-soft);
+      background: rgba(245, 158, 11, 0.16);
+    }
+
+    .state-btn.active-crit {
+      border-color: var(--danger);
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.16);
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric-box {
+      background: rgba(3, 7, 17, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 0.85rem;
+    }
+
+    .metric-box small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-box strong {
+      font-size: 1.35rem;
+      font-family: Consolas, monospace;
+      color: #ffffff;
+    }
+
+    .status-banner {
+      border-radius: 12px;
+      padding: 0.9rem;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.1);
+      font-size: 0.85rem;
+    }
+
+    .status-banner strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: #6ee7b7;
+      letter-spacing: 0.04em;
+    }
+
+    .section {
+      margin-top: 2.6rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.22);
+      padding-bottom: 0.65rem;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--amber-soft);
+    }
+
+    .section-title span {
+      color: var(--cyan);
+    }
+
+    .time-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(0, 212, 255, 0.12);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan-soft);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-cyan);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+
+    .team-card {
+      border-top: 3px solid var(--amber);
+    }
+
+    .team-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .team-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+
+    .team-id {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--amber-soft);
+      background: rgba(245, 158, 11, 0.12);
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-amber);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      color: var(--cyan-soft);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .tag-amber {
+      font-size: 0.72rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber-soft);
+      border: 1px solid var(--border-amber);
+    }
+
+    .clean-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .clean-list li {
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .clean-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-cyan);
+      background: var(--panel-bg);
+      backdrop-filter: blur(10px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(0, 212, 255, 0.1);
+      color: var(--cyan-soft);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .er-box {
+      font-family: Consolas, monospace;
+      font-size: 0.82rem;
+      background: rgba(3, 7, 17, 0.85);
+      border: 1px solid var(--border-amber);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      line-height: 1.65;
+      white-space: pre;
+    }
+
+    .er-box .pk { color: var(--amber-soft); font-weight: 700; }
+    .er-box .fk { color: var(--cyan); font-weight: 700; }
+
+    .crud-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.35fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .form-group {
+      margin-bottom: 0.8rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cyan-soft);
+      margin-bottom: 0.3rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.62rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(3, 7, 17, 0.9);
+      color: #ffffff;
+      font-size: 0.88rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .crud-actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+
+    .btn-sm {
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      background: var(--cyan);
+      color: #030711;
+    }
+
+    .btn-reset {
+      background: rgba(148, 163, 184, 0.2);
+      color: #e2e8f0;
+    }
+
+    .btn-edit {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--amber-soft);
+      border: 1px solid var(--border-amber);
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .badge-risk {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .risk-bajo { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .risk-medio { background: rgba(245, 158, 11, 0.2); color: var(--amber-soft); }
+    .risk-alto { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .toast {
+      margin-top: 0.7rem;
+      font-size: 0.82rem;
+      color: #6ee7b7;
+      min-height: 1.2rem;
+    }
+
+    footer {
+      margin-top: 3rem;
+      border-top: 1px solid var(--border-cyan);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: rgba(3, 7, 17, 0.85);
+    }
+
+    @media (max-width: 980px) {
+      .hero, .crud-layout, .grid-2, .grid-3, .team-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-refinery"></div>
+  <div class="bg-grid"></div>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="petro">PETRO</span><span class="safe">SAFE</span><span class="hse">-HSE</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#equipo">Equipo</a>
+        <a href="#pitch">1. Pitch</a>
+        <a href="#requerimientos">2. Requerimientos</a>
+        <a href="#arquitectura">3. Arquitectura y ER</a>
+        <a href="#demo">4. Demo CRUD</a>
+        <a href="#seguridad">5. Seguridad y Retos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="pitch">
+      <div>
+        <div class="pill">Seguridad e Higiene · Obras Petroleras · Poza Rica UV</div>
+        <h1>PETRO<span>SAFE</span></h1>
+        <p class="hero-sub">Control de Riesgos, Monitoreo de Gas H2S y Cumplimiento NOM-STPS</p>
+        <p class="hero-desc">
+          <strong>Plataforma web orientada a contratistas y obras industriales en Poza Rica para sustituir bitácoras en papel por gestión digital de cuadrillas, validación de EPP, monitoreo preventivo de H2S y trazabilidad de incidentes bajo arquitectura en capas.</strong>
+        </p>
+        <div class="hero-actions">
+          <a href="#equipo" class="btn-primary">Ver Equipo y Estructura</a>
+          <a href="#demo" class="btn-secondary">Ir a Demo CRUD MVP</a>
+        </div>
+      </div>
+
+      <aside class="telemetry-card">
+        <div class="telemetry-head">
+          <span class="title">GESTOR DE SEGURIDAD HSE</span>
+          <span class="loc">POZA RICA · UV</span>
+        </div>
+        <div class="state-tabs">
+          <button class="state-btn active-ok" onclick="setGasState('ok', this)">ESTABLE</button>
+          <button class="state-btn" onclick="setGasState('warn', this)">PREVENTIVO</button>
+          <button class="state-btn" onclick="setGasState('crit', this)">CRÍTICO</button>
+        </div>
+        <div class="metrics-row">
+          <div class="metric-box">
+            <small>Concentración H2S</small>
+            <strong id="ppmVal">0.00 ppm</strong>
+          </div>
+          <div class="metric-box">
+            <small>Validación EPP</small>
+            <strong id="eppVal" style="color:#6ee7b7;">100% OK</strong>
+          </div>
+        </div>
+        <div class="status-banner" id="gasBanner">
+          <strong id="bannerTitle">SISTEMA ESTABLE · SIN RIESGO</strong>
+          <span id="bannerText">Lectura dentro de parámetros seguros NOM-STPS. Bitácoras y cuadrillas operativas.</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="equipo">
+      <div class="section-header">
+        <h2 class="section-title">Equipo de <span>Desarrollo</span></h2>
+        <span class="time-badge">ITC · Universidad Veracruzana · PSOW</span>
+      </div>
+      <div class="team-grid">
+        <div class="card team-card">
+          <div class="team-num">Integrante 01</div>
+          <div class="team-name">López Pattatuchi Armando Ernesto</div>
+          <span class="team-id">S24006920</span>
+        </div>
+        <div class="card team-card">
+          <div class="team-num">Integrante 02</div>
+          <div class="team-name">Morales Gaspar Miguel Ángel</div>
+          <span class="team-id">S24006913</span>
+        </div>
+        <div class="card team-card">
+          <div class="team-num">Integrante 03</div>
+          <div class="team-name">Soto León Luz Adriana</div>
+          <span class="team-id">S24006924</span>
+        </div>
+        <div class="card team-card">
+          <div class="team-num">Integrante 04</div>
+          <div class="team-name">Treviño Peña Fernanda</div>
+          <span class="team-id">S24006930</span>
+        </div>
+        <div class="card team-card">
+          <div class="team-num">Integrante 05</div>
+          <div class="team-name">Vera Pérez José Leonardo</div>
+          <span class="team-id">S24006893</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">1. El Pitch: <span>Problema y Alcance MVP</span></h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Contexto y Dolor Real <span class="tag-amber">Pyme / Contratista</span></h3>
+          <ul class="clean-list">
+            <li>Las cuadrillas de mantenimiento petrolero en Poza Rica registran listas de asistencia, EPP y lecturas de gas en formatos físicos dispersos.</li>
+            <li>Retraso en detectar vencimientos de equipo de protección o alertas preventivas de H2S en campo.</li>
+            <li>Falta de historial centralizado para auditorías internas de seguridad e higiene (NOM-STPS).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Qué SÍ Incluye el MVP <span class="tag-amber">Dentro de Alcance</span></h3>
+          <ul class="clean-list">
+            <li>Autenticación por roles (Supervisor HSE y Trabajador de cuadrilla) con contraseñas cifradas.</li>
+            <li>Módulo CRUD completo de reportes de inspección, cuadrillas y hallazgos de riesgo.</li>
+            <li>Panel de alertas preventivas H2S y consulta filtrable por zona operativa y nivel de riesgo.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Qué Queda Fuera <span class="tag-amber">Fase Futura</span></h3>
+          <ul class="clean-list">
+            <li>Integración física directa con sensores industriales Modbus/SCADA en tiempo real.</li>
+            <li>App móvil nativa iOS/Android offline con sincronización satelital.</li>
+            <li>Facturación electrónica y nómina automatizada de contratistas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="requerimientos">
+      <div class="section-header">
+        <h2 class="section-title">2. Requerimientos: <span>User Personas e Historias de Usuario</span></h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>User Persona 01 · Supervisor HSE <span class="tag-amber">Admin Operativo</span></h3>
+          <ul class="clean-list">
+            <li><strong>Perfil:</strong> Ing. Roberto Méndez, 36 años, Coordinador de Seguridad Industrial en contratista petrolera de Poza Rica.</li>
+            <li><strong>Objetivo:</strong> Validar en segundos qué cuadrillas tienen EPP completo y atender riesgos críticos antes de iniciar maniobras.</li>
+            <li><strong>Frustración:</strong> Perder horas transcribiendo hojas llenas de grasa o humedad al final del turno.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>User Persona 02 · Cabo / Operador de Cuadrilla <span class="tag-amber">Usuario Campo</span></h3>
+          <ul class="clean-list">
+            <li><strong>Perfil:</strong> Mariana Cruz, 29 años, Técnica de Mantenimiento Mecánico en baterías de separación.</li>
+            <li><strong>Objetivo:</strong> Reportar fugas menores, falta de señalización o desgaste de casco/arnés desde su navegador sin trámites largos.</li>
+            <li><strong>Frustración:</strong> No saber si su reporte de riesgo fue recibido o atendido por supervisión.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Historia de Usuario</th>
+              <th>Criterio de Aceptación (MVP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>HU-01</strong></td>
+              <td>Como supervisor HSE, quiero iniciar sesión con credenciales seguras para acceder al panel administrativo.</td>
+              <td>Valida correo y contraseña hasheada; bloquea acceso a rutas protegidas sin sesión activa.</td>
+            </tr>
+            <tr>
+              <td><strong>HU-02</strong></td>
+              <td>Como supervisor HSE, quiero registrar nuevas inspecciones de seguridad con zona, cuadrilla y nivel de H2S.</td>
+              <td>Guarda el registro en BD tras validar campos obligatorios y muestra confirmación inmediata.</td>
+            </tr>
+            <tr>
+              <td><strong>HU-03</strong></td>
+              <td>Como supervisor HSE, quiero consultar y filtrar reportes por nivel de riesgo o zona operativa.</td>
+              <td>Lista registros ordenados por fecha con filtro funcional sin recargar con errores.</td>
+            </tr>
+            <tr>
+              <td><strong>HU-04</strong></td>
+              <td>Como supervisor HSE, quiero actualizar el estado de un hallazgo (Pendiente, En Proceso, Resuelto).</td>
+              <td>Actualiza el estado en BD y refleja el cambio en el tablero de indicadores.</td>
+            </tr>
+            <tr>
+              <td><strong>HU-05</strong></td>
+              <td>Como supervisor HSE, quiero eliminar registros duplicados o de prueba con confirmación previa.</td>
+              <td>Solicita confirmación y ejecuta borrado controlado dejando bitácora limpia.</td>
+            </tr>
+            <tr>
+              <td><strong>HU-06</strong></td>
+              <td>Como operador de cuadrilla, quiero reportar una anomalía de EPP o condición insegura en menos de 1 minuto.</td>
+              <td>Formulario responsivo con validación de entradas y sanitización contra XSS.</td>
+            </tr>
+            <tr>
+              <td><strong>HU-07</strong></td>
+              <td>Como supervisor HSE, quiero visualizar alertas automáticas cuando el H2S supere 10 ppm.</td>
+              <td>Resalta el reporte en estado Preventivo o Crítico y bloquea autorización de trabajo.</td>
+            </tr>
+            <tr>
+              <td><strong>HU-08</strong></td>
+              <td>Como auditor interno, quiero exportar o visualizar el resumen de cumplimiento por cuadrilla.</td>
+              <td>Muestra totales de reportes activos, resueltos y porcentaje de cumplimiento EPP.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="arquitectura">
+      <div class="section-header">
+        <h2 class="section-title">3. Arquitectura, <span>Stack Tecnológico y Modelo E-R</span></h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Frontend y Presentación <span class="tag-amber">Capa Vista</span></h3>
+          <ul class="clean-list">
+            <li><strong>HTML5 + CSS3 + JavaScript (ES6):</strong> Interfaz ligera, responsiva y de alta legibilidad en entornos industriales oscuros.</li>
+            <li><strong>Validación en cliente + servidor:</strong> Doble filtro para evitar envíos vacíos o formatos inválidos.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Backend y Lógica <span class="tag-amber">Arquitectura Capas</span></h3>
+          <ul class="clean-list">
+            <li><strong>Separación por paquetes (<code>com.hse.*</code> / MVC):</strong> Controladores REST/Web, Servicios de negocio y Repositorios DAO.</li>
+            <li><strong>Justificación:</strong> Permite escalar reglas NOM-STPS sin mezclar SQL dentro de las vistas HTML.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Base de Datos e Infraestructura <span class="tag-amber">SQL Relacional</span></h3>
+          <ul class="clean-list">
+            <li><strong>MySQL / MariaDB:</strong> Elegida por integridad referencial estricta entre usuarios, cuadrillas, zonas e inspecciones.</li>
+            <li><strong>Despliegue:</strong> Repositorio GitHub con <code>README.md</code> y despliegue web accesible en red / nube.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 1.2rem;">
+        <div class="card">
+          <h3>Flujo de Arquitectura (3 Capas)</h3>
+          <div class="er-box">[Cliente Web: HTML5 / CSS3 / JS]
+       │  HTTPS / JSON / Form Sanitized
+       ▼
+[Capa Controlador & Seguridad: Auth / Validación XSS-SQLi]
+       │
+       ▼
+[Capa Servicio HSE: Reglas H2S & Cumplimiento EPP]
+       │
+       ▼
+[Capa Persistencia / DAO: Consultas Preparadas]
+       │
+       ▼
+[(Base de Datos Relacional: MySQL / MariaDB)]</div>
+        </div>
+
+        <div class="card">
+          <h3>Modelo Entidad-Relación (Esquema Normalizado 3FN)</h3>
+          <div class="er-box"><strong>USUARIOS</strong>
+  (<span class="pk">id_usuario PK</span>, nombre, matricula_rol, email,
+   password_hash, rol)
+  └── 1:N ──▶ <strong>INSPECCIONES_HSE</strong>
+
+<strong>CUADRILLAS</strong>
+  (<span class="pk">id_cuadrilla PK</span>, nombre_cuadrilla,
+   area_operativa, turno)
+  └── 1:N ──▶ <strong>INSPECCIONES_HSE</strong>
+
+<strong>INSPECCIONES_HSE</strong>
+  (<span class="pk">id_inspeccion PK</span>, <span class="fk">id_usuario FK</span>, <span class="fk">id_cuadrilla FK</span>,
+   zona, ppm_h2s, estado_epp, nivel_riesgo,
+   estatus, fecha_registro)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="section-header">
+        <h2 class="section-title">4. Demo en Vivo: <span>Módulo CRUD de Inspecciones HSE</span></h2>
+      </div>
+
+      <div class="crud-layout">
+        <div class="card">
+          <h3 id="formTitle">Registrar Inspección HSE <span class="tag-amber">Create / Update</span></h3>
+          <input type="hidden" id="editIndex" value="-1" />
+
+          <div class="form-group">
+            <label for="zonaInput">Zona / Instalación Petrolera</label>
+            <input type="text" id="zonaInput" placeholder="Ej. Batería Poza Rica III - Cabezal 4" />
+          </div>
+
+          <div class="form-group">
+            <label for="cuadrillaInput">Cuadrilla Asignada</label>
+            <input type="text" id="cuadrillaInput" placeholder="Ej. Cuadrilla Alfa - Mantenimiento" />
+          </div>
+
+          <div class="form-group">
+            <label for="ppmInput">Lectura H2S (ppm)</label>
+            <input type="number" id="ppmInput" step="0.1" min="0" placeholder="Ej. 2.5" />
+          </div>
+
+          <div class="form-group">
+            <label for="estatusInput">Estado del Reporte</label>
+            <select id="estatusInput">
+              <option value="Operativo">Operativo</option>
+              <option value="En Revisión">En Revisión</option>
+              <option value="Paro Preventivo">Paro Preventivo</option>
+            </select>
+          </div>
+
+          <div class="crud-actions">
+            <button class="btn-sm btn-save" onclick="saveInspection()">Guardar Registro</button>
+            <button class="btn-sm btn-reset" onclick="resetForm()">Limpiar</button>
+          </div>
+          <div class="toast" id="crudToast"></div>
+        </div>
+
+        <div class="card">
+          <h3>Bitácora Activa en Memoria <span class="tag-amber">Read / Delete</span></h3>
+          <p style="font-size:0.84rem; color:#94a3b8; margin-bottom:0.75rem;">
+            Respaldo interactivo listo para demostrar altas, edición, clasificación automática de riesgo H2S y eliminación durante la defensa.
+          </p>
+          <div class="table-wrap" style="margin-top:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Zona</th>
+                  <th>Cuadrilla</th>
+                  <th>H2S</th>
+                  <th>Riesgo</th>
+                  <th>Estatus</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="crudTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="seguridad">
+      <div class="section-header">
+        <h2 class="section-title">5. Seguridad Informática, <span>CMS y Conclusiones</span></h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Seguridad Aplicada <span class="tag-amber">15% Rúbrica</span></h3>
+          <ul class="clean-list">
+            <li><strong>Anti SQL Injection:</strong> Uso estricto de consultas preparadas (Prepared Statements / parámetros enlazados).</li>
+            <li><strong>Anti XSS y Sanitización:</strong> Escape de caracteres HTML antes de renderizar textos ingresados por usuarios.</li>
+            <li><strong>Contraseñas Hasheadas:</strong> Almacenamiento con <code>bcrypt</code> / <code>Argon2</code> (nunca texto plano) y control de sesiones.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Aprendizajes de CMS <span class="tag-amber">Aplicados al MVP</span></h3>
+          <ul class="clean-list">
+            <li>De los CMS explorados retomamos la <strong>gestión de roles y permisos</strong> (Administrador vs. Operador).</li>
+            <li>Separación clara entre plantilla visual y contenido dinámico administrable desde paneles CRUD.</li>
+            <li>Flujo de publicación por estados (Borrador / Revisión / Aprobado) adaptado a reportes de seguridad.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Retos <span class="tag-amber">Repositorio</span></h3>
+          <ul class="clean-list">
+            <li><strong>Reto principal:</strong> Estandarizar validaciones de seguridad y normalizar la base de datos sin perder rapidez de captura en campo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>PETROSAFE-HSE</strong> · Proyecto Integrador "Soluciones Web de Impacto Real" · Ingeniería en Tecnologías Computacionales (UV Poza Rica)
+  </footer>
+
+  <script>
+    function setGasState(level, btn) {
+      document.querySelectorAll('.state-btn').forEach(b => {
+        b.className = 'state-btn';
+      });
+
+      const ppmVal = document.getElementById('ppmVal');
+      const eppVal = document.getElementById('eppVal');
+      const banner = document.getElementById('gasBanner');
+      const title = document.getElementById('bannerTitle');
+      const text = document.getElementById('bannerText');
+
+      if (level === 'ok') {
+        btn.classList.add('active-ok');
+        ppmVal.textContent = '0.00 ppm';
+        ppmVal.style.color = '#ffffff';
+        eppVal.textContent = '100% OK';
+        eppVal.style.color = '#6ee7b7';
+        banner.style.borderColor = 'rgba(16, 185, 129, 0.45)';
+        banner.style.background = 'rgba(16, 185, 129, 0.1)';
+        title.style.color = '#6ee7b7';
+        title.textContent = 'SISTEMA ESTABLE · SIN RIESGO';
+        text.textContent = 'Lectura dentro de parámetros seguros NOM-STPS. Bitácoras y cuadrillas operativas.';
+      } else if (level === 'warn') {
+        btn.classList.add('active-warn');
+        ppmVal.textContent = '11.50 ppm';
+        ppmVal.style.color = '#fbbf24';
+        eppVal.textContent = '92% REV';
+        eppVal.style.color = '#fbbf24';
+        banner.style.borderColor = 'rgba(245, 158, 11, 0.55)';
+        banner.style.background = 'rgba(245, 158, 11, 0.14)';
+        title.style.color = '#fbbf24';
+        title.textContent = 'ALERTA PREVENTIVA · VERIFICAR EQUIPO AUTÓNOMO';
+        text.textContent = 'Concentración H2S en umbral de precaución. Supervisor notificado para inspección en sitio.';
+      } else {
+        btn.classList.add('active-crit');
+        ppmVal.textContent = '24.80 ppm';
+        ppmVal.style.color = '#fca5a5';
+        eppVal.textContent = 'PARO ACTIVO';
+        eppVal.style.color = '#fca5a5';
+        banner.style.borderColor = 'rgba(239, 68, 68, 0.6)';
+        banner.style.background = 'rgba(239, 68, 68, 0.16)';
+        title.style.color = '#fca5a5';
+        title.textContent = 'NIVEL CRÍTICO H2S · EVACUACIÓN Y PARO DE MANIOBRA';
+        text.textContent = 'Supera límite permisible. Bloqueo de permiso de trabajo y activación de protocolo HSE.';
+      }
+    }
+
+    let inspections = [
+      {
+        zona: 'Batería Poza Rica II - Manifold Norte',
+        cuadrilla: 'Cuadrilla Alfa',
+        ppm: 0.4,
+        estatus: 'Operativo'
+      },
+      {
+        zona: 'Planta Compresora - Línea Descarga B',
+        cuadrilla: 'Cuadrilla Beta',
+        ppm: 12.0,
+        estatus: 'En Revisión'
+      },
+      {
+        zona: 'Pozo Escolín 14 - Cabezal',
+        cuadrilla: 'Cuadrilla Gamma',
+        ppm: 21.5,
+        estatus: 'Paro Preventivo'
+      }
+    ];
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, function (m) {
+        return ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        })[m];
+      });
+    }
+
+    function getRiskBadge(ppm) {
+      if (ppm >= 20) return '<span class="badge-risk risk-alto">Crítico</span>';
+      if (ppm >= 10) return '<span class="badge-risk risk-medio">Preventivo</span>';
+      return '<span class="badge-risk risk-bajo">Bajo</span>';
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('crudTableBody');
+      tbody.innerHTML = inspections.map((item, idx) => `
+        <tr>
+          <td>${escapeHTML(item.zona)}</td>
+          <td>${escapeHTML(item.cuadrilla)}</td>
+          <td style="font-family:Consolas,monospace;">${Number(item.ppm).toFixed(1)} ppm</td>
+          <td>${getRiskBadge(Number(item.ppm))}</td>
+          <td>${escapeHTML(item.estatus)}</td>
+          <td>
+            <button class="btn-edit" onclick="editInspection(${idx})">Editar</button>
+            <button class="btn-del" onclick="deleteInspection(${idx})">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function saveInspection() {
+      const zona = document.getElementById('zonaInput').value.trim();
+      const cuadrilla = document.getElementById('cuadrillaInput').value.trim();
+      const ppmRaw = document.getElementById('ppmInput').value.trim();
+      const estatus = document.getElementById('estatusInput').value;
+      const editIdx = parseInt(document.getElementById('editIndex').value, 10);
+      const toast = document.getElementById('crudToast');
+
+      if (!zona || !cuadrilla || ppmRaw === '' || Number(ppmRaw) < 0) {
+        toast.style.color = '#fca5a5';
+        toast.textContent = 'Completa zona, cuadrilla y una lectura H2S válida (>= 0).';
+        return;
+      }
+
+      const record = {
+        zona,
+        cuadrilla,
+        ppm: parseFloat(ppmRaw),
+        estatus
+      };
+
+      if (editIdx >= 0) {
+        inspections[editIdx] = record;
+        toast.style.color = '#fbbf24';
+        toast.textContent = 'Registro actualizado correctamente.';
+      } else {
+        inspections.unshift(record);
+        toast.style.color = '#6ee7b7';
+        toast.textContent = 'Nueva inspección registrada en bitácora.';
+      }
+
+      resetForm(false);
+      renderTable();
+    }
+
+    function editInspection(idx) {
+      const item = inspections[idx];
+      document.getElementById('zonaInput').value = item.zona;
+      document.getElementById('cuadrillaInput').value = item.cuadrilla;
+      document.getElementById('ppmInput').value = item.ppm;
+      document.getElementById('estatusInput').value = item.estatus;
+      document.getElementById('editIndex').value = idx;
+      document.getElementById('formTitle').innerHTML = 'Editando Inspección HSE <span class="tag-amber">Update</span>';
+    }
+
+    function deleteInspection(idx) {
+      inspections.splice(idx, 1);
+      renderTable();
+      const toast = document.getElementById('crudToast');
+      toast.style.color = '#fca5a5';
+      toast.textContent = 'Registro eliminado de la bitácora.';
+    }
+
+    function resetForm(clearToast = true) {
+      document.getElementById('zonaInput').value = '';
+      document.getElementById('cuadrillaInput').value = '';
+      document.getElementById('ppmInput').value = '';
+      document.getElementById('estatusInput').value = 'Operativo';
+      document.getElementById('editIndex').value = '-1';
+      document.getElementById('formTitle').innerHTML = 'Registrar Inspección HSE <span class="tag-amber">Create / Update</span>';
+      if (clearToast) {
+        document.getElementById('crudToast').textContent = '';
+      }
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>
